@@ -1,0 +1,90 @@
+:root {
+    --bs-primary: #4f46e5;
+    --bs-primary-rgb: 79, 70, 229;
+    --bs-success: #10b981;
+    --bs-success-rgb: 16, 185, 129;
+}
+
+.fw-600 {
+    font-weight: 600;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+}
+
+.bg-gradient-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.letter-spacing-1 {
+    letter-spacing: 0.1rem;
+}
+
+.image-drop-zone {
+    background: #fbfbfb;
+    border: 2px dashed #e2e8f0 !important;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.image-drop-zone:hover {
+    background: #f1f5f9;
+    border-color: var(--bs-success) !important;
+}
+
+.hover-bg-light:hover {
+    background-color: #f8fafc;
+}
+
+.preview-card {
+    transition: transform 0.3s ease;
+}
+
+.preview-image-box {
+    position: relative;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-image-box img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.keyword-chip {
+    background: #eef2ff;
+    color: #4338ca;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    border: 1px solid #c7d2fe;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.remove-keyword {
+    cursor: pointer;
+    color: #6366f1;
+    font-weight: bold;
+}
+
+.text-orange {
+    color: #f97316;
+}
+
+.is-generated-glow {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.3) !important;
+    transition: all 0.5s ease;
+}
+
+.temp-gen-badge {
+    font-size: 0.65rem;
+    z-index: 10;
+    pointer-events: none;
+}

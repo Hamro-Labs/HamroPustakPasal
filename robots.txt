@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /setup/
+Disallow: /tmp/
+Disallow: /cart.php
+Disallow: /checkout.php
+Disallow: /profile.php
+Disallow: /login.php
+Disallow: /register.php
+Disallow: /wishlist.php
+
+Sitemap: https://ektamultipurposecoop.com/sitemap.php

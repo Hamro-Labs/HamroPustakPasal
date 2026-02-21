@@ -1,0 +1,549 @@
+/* 
+ * Hamro Pustak - Modern Mobile-First Header 
+ * Design System & Navigation
+ */
+
+:root {
+    --header-bg: #297eed;
+    --header-bg-secondary: #1428bf;
+    --accent-color: #febd69;
+    --accent-hover: #f3a847;
+    --text-light: #ffffff;
+    --text-muted: #cccccc;
+    --dropdown-bg: #ffffff;
+    --dropdown-text: #0f1111;
+    --input-focus-shadow: 0 0 0 2px #febd69, 0 0 8px rgba(254, 189, 105, 0.5);
+
+    /* Z-index layers */
+    --z-drawer: 2000;
+    --z-overlay: 1900;
+    --z-header: 1100;
+    --z-dropdown: 1000;
+}
+
+/* --- Base & Reset --- */
+body {
+    padding-top: 60px;
+    /* Space for mobile header */
+    transition: padding-top 0.3s ease;
+}
+
+@media (min-width: 992px) {
+    body {
+        padding-top: 100px;
+        /* Space for desktop header + nav */
+    }
+}
+
+/* --- Mobile Header (Top Priority) --- */
+.amazon-main-header {
+    background: var(--header-bg-secondary);
+    color: var(--text-light);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-header);
+    padding: 8px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 15px;
+    height: 45px;
+}
+
+.mobile-menu-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    font-size: 1.5rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.amazon-logo-mobile {
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent-color) !important;
+    letter-spacing: -0.5px;
+}
+
+.mobile-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.mobile-icon-link {
+    color: var(--text-light) !important;
+    text-decoration: none !important;
+    position: relative;
+    font-size: 1.3rem;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background: var(--accent-color);
+    color: var(--header-bg);
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 10px;
+    min-width: 18px;
+    text-align: center;
+}
+
+/* --- Search Bar (Mobile First - Hidden by default, shown as row or icon) --- */
+.amazon-search-container {
+    padding: 8px 15px;
+    display: block;
+    /* Shown below header row on mobile */
+}
+
+.amazon-search-form {
+    display: flex;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.search-input-wrapper {
+    flex-grow: 1;
+    position: relative;
+}
+
+.amazon-search-input {
+    width: 100%;
+    border: none;
+    padding: 10px 12px;
+    font-size: 1rem;
+    outline: none;
+}
+
+.amazon-search-btn {
+    background: var(--accent-color);
+    border: none;
+    padding: 0 15px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.amazon-search-btn:hover {
+    background: var(--accent-hover);
+}
+
+/* Suggestion Dropdown */
+.search-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    z-index: var(--z-dropdown);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    border-radius: 0 0 6px 6px;
+    max-height: 80vh;
+    overflow-y: auto;
+    display: none;
+}
+
+.search-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 15px;
+    text-decoration: none !important;
+    color: var(--dropdown-text);
+    border-bottom: 1px solid #eee;
+}
+
+.search-dropdown-item:hover {
+    background: #f3f3f3;
+}
+
+.search-item-image {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.search-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-item-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-item-price {
+    font-size: 0.85rem;
+    color: #b12704;
+    font-weight: bold;
+}
+
+/* --- Tablet / Desktop Enhancements (Media Queries) --- */
+
+@media (min-width: 768px) {
+    .header-row {
+        height: 55px;
+    }
+
+    .amazon-search-container {
+        padding: 0;
+        flex: 1;
+        max-width: 600px;
+    }
+
+    .amazon-logo-mobile {
+        font-size: 1.5rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .amazon-main-header {
+        padding: 0;
+    }
+
+    .header-top-row {
+        background: var(--header-bg);
+        height: 60px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 0 20px;
+    }
+
+    .amazon-logo {
+        color: white;
+        text-decoration: none;
+        font-size: 1.6rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .amazon-logo span:first-child {
+        color: var(--accent-color);
+    }
+
+    .delivery-location {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: white;
+        font-size: 0.85rem;
+        cursor: pointer;
+        padding: 5px 8px;
+        border: 1px solid transparent;
+        transition: border 0.2s;
+    }
+
+    .delivery-location:hover {
+        border-color: white;
+    }
+
+    .nav-link-group {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+    }
+
+    .nav-label {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+    }
+
+    .nav-value {
+        font-size: 0.9rem;
+        font-weight: bold;
+    }
+
+    /* Desktop Navigation Bar */
+    .amazon-navigation {
+        background: var(--header-bg-secondary);
+        height: 40px;
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        gap: 15px;
+    }
+
+    .nav-item {
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 0.9rem;
+        padding: 5px 8px;
+        border: 1px solid transparent;
+        transition: border 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .nav-item:hover {
+        border-color: white;
+    }
+
+    .nav-item.highlight {
+        color: var(--accent-color) !important;
+        font-weight: 600;
+    }
+
+    .amazon-search-container {
+        max-width: none;
+        flex: 1;
+        margin: 0 10px;
+    }
+
+    .amazon-search-form {
+        height: 40px;
+    }
+
+    .search-category-btn {
+        background: #f3f3f3;
+        border: none;
+        color: #555;
+        padding: 0 15px;
+        font-size: 0.85rem;
+        border-right: 1px solid #ddd;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .search-category-btn:hover {
+        background: #e7e7e7;
+    }
+}
+
+/* --- Mobile Drawer (Sidenav) --- */
+.drawer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: var(--z-overlay);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.drawer-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.amazon-mobile-drawer {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100%;
+    background: #fff;
+    z-index: var(--z-drawer);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.amazon-mobile-drawer.active {
+    transform: translateX(300px);
+}
+
+.drawer-header {
+    background: var(--header-bg-secondary);
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.drawer-user-icon {
+    font-size: 2rem;
+}
+
+.drawer-close {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.drawer-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px 0;
+}
+
+.drawer-section {
+    border-bottom: 5px solid #f3f3f3;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.drawer-section:last-child {
+    border-bottom: none;
+}
+
+.drawer-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 10px 20px;
+    color: var(--dropdown-text);
+}
+
+.drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 20px;
+    color: #444;
+    text-decoration: none !important;
+    transition: background 0.2s;
+}
+
+.drawer-link:hover {
+    background: #f3f3f3;
+}
+
+.drawer-link i {
+    width: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+    color: #888;
+}
+
+/* --- Top Bar (Utility Bar) --- */
+.amazon-top-util {
+    background: var(--header-bg);
+    color: white;
+    font-size: 0.85rem;
+    padding: 5px 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.util-link {
+    color: var(--text-muted) !important;
+    text-decoration: none !important;
+    transition: color 0.2s;
+}
+
+.util-link:hover {
+    color: white !important;
+}
+
+/* --- Dark Mode Support --- */
+.dark-theme .amazon-mobile-drawer {
+    background: #1a1a1a;
+}
+
+.dark-theme .drawer-link {
+    color: #ddd;
+}
+
+.dark-theme .drawer-link:hover {
+    background: #2a2a2a;
+}
+
+.dark-theme .drawer-title {
+    color: #fff;
+}
+
+.dark-theme .search-dropdown {
+    background: #222;
+    border-color: #444;
+}
+
+.dark-theme .search-dropdown-item {
+    color: #eee;
+    border-bottom-color: #333;
+}
+
+.dark-theme .search-dropdown-item:hover {
+    background: #333;
+}
+
+/* --- Mobile Bottom Navigation --- */
+.mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0 15px;
+    /* Extra padding for iOS home indicator */
+    z-index: var(--z-header);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #888;
+    font-size: 0.7rem;
+    gap: 4px;
+    flex: 1;
+}
+
+.bottom-nav-item i {
+    font-size: 1.4rem;
+    margin-bottom: 2px;
+}
+
+.bottom-nav-item.active {
+    color: var(--header-bg-secondary);
+    font-weight: 600;
+}
+
+.dark-theme .mobile-bottom-nav {
+    background: #1a1a1a;
+    border-top-color: #333;
+}
+
+.dark-theme .bottom-nav-item {
+    color: #888;
+}
+
+.dark-theme .bottom-nav-item.active {
+    color: #fff;
+}
+
+/* Adjust body padding for bottom nav */
+@media (max-width: 991px) {
+    body {
+        padding-bottom: 70px;
+    }
+}
+
+heme .search-dropdown-item:hover {
+    background: #333;
+}

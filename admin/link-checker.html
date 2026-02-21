@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Link Checker</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4f46e5;
+            padding-bottom: 10px;
+        }
+        .section {
+            margin: 30px 0;
+        }
+        .section h2 {
+            color: #4f46e5;
+            margin-bottom: 15px;
+        }
+        .link-row {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .link-path {
+            flex: 1;
+            font-family: monospace;
+            color: #555;
+        }
+        .link-status {
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        .status-checking {
+            background: #fbbf24;
+            color: #92400e;
+        }
+        .status-ok {
+            background: #10b981;
+            color: white;
+        }
+        .status-error {
+            background: #ef4444;
+            color: white;
+        }
+        .summary {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .summary-item {
+            display: inline-block;
+            margin-right: 30px;
+            font-size: 18px;
+        }
+        .summary-value {
+            font-weight: bold;
+            font-size: 24px;
+        }
+        .ok { color: #10b981; }
+        .error { color: #ef4444; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Admin Panel Link Checker</h1>
+        
+        <div class="summary">
+            <div class="summary-item">
+                Total Links: <span class="summary-value" id="totalLinks">0</span>
+            </div>
+            <div class="summary-item ok">
+                Working: <span class="summary-value" id="workingLinks">0</span>
+            </div>
+            <div class="summary-item error">
+                Broken: <span class="summary-value" id="brokenLinks">0</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📚 Books Section</h2>
+            <div id="books-links"></div>
+        </div>
+
+        <div class="section">
+            <h2>🛒 Orders & Sales</h2>
+            <div id="orders-links"></div>
+        </div>
+
+        <div class="section">
+            <h2>📦 Purchases</h2>
+            <div id="purchases-links"></div>
+        </div>
+
+        <div class="section">
+            <h2>📋 Stationery</h2>
+            <div id="stationery-links"></div>
+        </div>
+
+        <div class="section">
+            <h2>👥 Users</h2>
+            <div id="users-links"></div>
+        </div>
+
+        <div class="section">
+            <h2>📊 Reports</h2>
+            <div id="reports-links"></div>
+        </div>
+
+        <div class="section">
+            <h2>🛠️ CMS & Tools</h2>
+            <div id="cms-links"></div>
+        </div>
+
+        <div class="section">
+            <h2>⚙️ Settings</h2>
+            <div id="settings-links"></div>
+        </div>
+
+        <div class="section">
+            <h2>🔔 Other</h2>
+            <div id="other-links"></div>
+        </div>
+    </div>
+
+    <script>
+        const links = {
+            books: [
+                '/hm/admin/books/books.php',
+                '/hm/admin/books/add_book.php',
+                '/hm/admin/books/main_categories.php',
+                '/hm/admin/books/book_categories.php',
+                '/hm/admin/books/publishers.php',
+                '/hm/admin/books/exams.php'
+            ],
+            orders: [
+                '/hm/admin/orders/orders.php',
+                '/hm/admin/orders/hand-sales.php',
+                '/hm/admin/orders/bikri-khata.php',
+                '/hm/admin/orders/bikri-entry-form.php',
+                '/hm/admin/orders/bikri-history.php',
+                '/hm/admin/orders/sale-form.php'
+            ],
+            purchases: [
+                '/hm/admin/purchases/purchases.php',
+                '/hm/admin/purchases/kharid-khata.php',
+                '/hm/admin/purchases/kharid-entry-form.php',
+                '/hm/admin/purchases/kharid-history.php',
+                '/hm/admin/purchases/suppliers.php'
+            ],
+            stationery: [
+                '/hm/admin/stationery/items.php',
+                '/hm/admin/stationery/add-item.php',
+                '/hm/admin/stationery/categories.php'
+            ],
+            users: [
+                '/hm/admin/users/users.php',
+                '/hm/admin/users/roles.php'
+            ],
+            reports: [
+                '/hm/admin/reports/sales-report.php',
+                '/hm/admin/reports/inventory-report.php'
+            ],
+            cms: [
+                '/hm/admin/cms/sitemaps.php',
+                '/hm/admin/cms/text_extractor.php'
+            ],
+            settings: [
+                '/hm/admin/settings/settings.php',
+                '/hm/admin/settings/profile.php',
+                '/hm/admin/settings/appearance.php'
+            ],
+            other: [
+                '/hm/admin/index.php',
+                '/hm/admin/notifications.php',
+                '/hm/admin/logs/activity-log.php',
+                '/hm/admin/logout.php'
+            ]
+        };
+
+        let totalChecked = 0;
+        let working = 0;
+        let broken = 0;
+
+        async function checkLink(url) {
+            try {
+                const response = await fetch(url, { method: 'HEAD' });
+                return response.ok;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function renderLink(url, section) {
+            const row = document.createElement('div');
+            row.className = 'link-row';
+            row.innerHTML = `
+                <div class="link-path">${url}</div>
+                <div class="link-status status-checking">Checking...</div>
+            `;
+            document.getElementById(`${section}-links`).appendChild(row);
+            return row;
+        }
+
+        async function checkAllLinks() {
+            const total = Object.values(links).reduce((sum, arr) => sum + arr.length, 0);
+            document.getElementById('totalLinks').textContent = total;
+
+            for (const [section, urls] of Object.entries(links)) {
+                for (const url of urls) {
+                    const row = renderLink(url, section);
+                    const statusEl = row.querySelector('.link-status');
+                    
+                    const isOk = await checkLink(url);
+                    totalChecked++;
+                    
+                    if (isOk) {
+                        working++;
+                        statusEl.textContent = '✓ OK';
+                        statusEl.className = 'link-status status-ok';
+                    } else {
+                        broken++;
+                        statusEl.textContent = '✗ 404';
+                        statusEl.className = 'link-status status-error';
+                    }
+
+                    document.getElementById('workingLinks').textContent = working;
+                    document.getElementById('brokenLinks').textContent = broken;
+                }
+            }
+        }
+
+        checkAllLinks();
+    </script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    /* Color Palette - Premium Indigo & Slate */
+    --primary: #4f46e5;
+    --primary-light: #6366f1;
+    --primary-dark: #4338ca;
+    --primary-soft: rgba(79, 70, 229, 0.1);
+
+    --secondary: #64748b;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --error: #ef4444;
+    --info: #0ea5e9;
+
+    /* Neutrals */
+    --slate-50: #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-300: #cbd5e1;
+    --slate-400: #94a3b8;
+    --slate-500: #64748b;
+    --slate-600: #475569;
+    --slate-700: #334155;
+    --slate-800: #1e293b;
+    --slate-900: #0f172a;
+
+    /* Theme Variables (Light Default) */
+    --body-bg: var(--slate-50);
+    --card-bg: #ffffff;
+    --header-bg: rgba(255, 255, 255, 0.85);
+    --sidebar-bg: #1e293b;
+    --sidebar-text: #94a3b8;
+    --sidebar-active-bg: rgba(255, 255, 255, 0.1);
+    --text-main: var(--slate-900);
+    --text-muted: var(--slate-500);
+    --border-color: var(--slate-200);
+
+    /* Layout */
+    --sidebar-width: 270px;
+    --sidebar-collapsed: 80px;
+    --header-height: 70px;
+    --radius-top: 1.25rem;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Mode Overrides */
+[data-theme="dark"] {
+    --body-bg: #0b1120;
+    --card-bg: #1e293b;
+    --header-bg: rgba(30, 41, 59, 0.85);
+    --sidebar-bg: #0f172a;
+    --text-main: var(--slate-100);
+    --text-muted: var(--slate-400);
+    --border-color: #334155;
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+}
+
+/* --- Base Reset --- */
+body {
+    background-color: var(--body-bg);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.fw-outfit {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* --- Layout Structure --- */
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-left: 0;
+    padding-top: 70px;
+    transition: var(--transition);
+}
+
+.main-content.sidebar-collapsed {
+    margin-left: var(--sidebar-collapsed);
+}
+
+.page-container {
+    padding: 1.25rem 1rem;
+    width: 100%;
+    max-width: 100%;
+    flex: 1;
+}
+
+/* Desktop Adjustments */
+@media (min-width: 992px) {
+    .main-content {
+        margin-left: var(--sidebar-width);
+    }
+
+    .main-content.sidebar-collapsed {
+        margin-left: var(--sidebar-collapsed);
+    }
+
+    .page-container {
+        padding: 2rem;
+        max-width: 1600px;
+    }
+}
+
+/* --- Glassmorphism Utils --- */
+.glass-header {
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    background-color: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.glass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius-top);
+}
+
+/* --- Components --- */
+.btn-primary-soft {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: none;
+    transition: var(--transition);
+}
+
+.btn-primary-soft:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--slate-300);
+    border-radius: 10px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: var(--slate-700);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991.98px) {
+    .main-content {
+        margin-left: 0 !important;
+    }
+
+    .page-container {
+        padding: 1.25rem;
+    }
+}
+
+/* Extra Animations */
+.hover-lift {
+    transition: var(--transition);
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.badge-status {
+    padding: 0.4em 0.8em;
+    font-weight: 600;
+    border-radius: 6px;
+    font-size: 0.75rem;
+}

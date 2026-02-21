@@ -1,0 +1,116 @@
+/* Common Page Styles (FAQ, Privacy, Terms, etc.) */
+
+.page-header {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    padding: 4rem 0;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding-bottom: 5rem;
+}
+
+.accordion-item {
+    border: none;
+    margin-bottom: 1rem;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.accordion-button {
+    font-weight: 600;
+    padding: 1.25rem;
+    color: var(--primary);
+    background: white;
+}
+
+.accordion-button:not(.collapsed) {
+    background: #f1f5f9;
+    color: var(--primary-dark);
+    box-shadow: none;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: rgba(37, 99, 235, 0.1);
+}
+
+.accordion-body {
+    color: #475569;
+    line-height: 1.7;
+    padding: 1.25rem;
+    background: white;
+}
+
+.faq-category-title {
+    font-weight: 700;
+    margin: 2.5rem 0 1.5rem;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Policy/Terms Shared Styles */
+.policy-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 4rem 1rem;
+    background: white;
+}
+
+.policy-content h1 {
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.policy-content .last-updated {
+    text-align: center;
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 4rem;
+    display: block;
+}
+
+.policy-section {
+    margin-bottom: 3rem;
+}
+
+.policy-section h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.policy-section h2::before {
+    content: '';
+    width: 4px;
+    height: 24px;
+    background: var(--primary);
+    border-radius: 2px;
+}
+
+.policy-section p,
+.policy-section li {
+    color: #475569;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+.policy-section ul {
+    padding-left: 1.5rem;
+}
+
+.policy-section ul li {
+    margin-bottom: 0.75rem;
+}
